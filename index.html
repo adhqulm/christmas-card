@@ -21,7 +21,7 @@ button:disabled{opacity:.55;cursor:default}
 .stage{display:grid;justify-items:center;gap:14px;width:100%}
 .hint{color:var(--cream);font:700 25px Caveat,cursive;margin:10px 0 0;text-align:center}
 
-/* the card: two pages, each 2:3 */
+/* card */
 .book{--w:min(1040px,100%,calc((100svh - 90px) * 4 / 3));width:var(--w);perspective:2400px}
 .pages{position:relative;display:grid;grid-template-columns:1fr 1fr;aspect-ratio:4/3;transition:transform 1s}
 .book:not(.open) .pages{transform:translateX(-25%)}
@@ -66,14 +66,14 @@ button:disabled{opacity:.55;cursor:default}
 .gift.open{box-shadow:0 0 0 .7cqw var(--gold);animation:pop .5s}
 @keyframes pop{50%{transform:scale(1.08)}}
 
-/* letter page */
+/* letter */
 .letter{padding:8cqw 9cqw;font:500 max(13px,3.75cqw)/1.22 Caveat,cursive;height:100%;display:flex;flex-direction:column;justify-content:center;overflow:auto}
 .letter h3{font:700 6.6cqw/1.05 Caveat;color:var(--red);margin:0 0 2cqw}
 .letter p{margin:0 0 1.6cqw}
 .letter .sign{color:var(--red);font-weight:700;margin:.6cqw 0 0}
 .letter svg{width:10cqw;align-self:flex-end;margin-top:-8cqw}
 
-/* phones: one column, open card stacks the two inside pages */
+/* phones */
 @media(max-aspect-ratio:1/1),(max-width:640px){
  body{place-items:start center;padding-top:64px}
  .book{--w:min(460px,100%,calc((100svh - 120px) * 2 / 3))}
@@ -118,7 +118,7 @@ button:disabled{opacity:.55;cursor:default}
 .stage.out .book{animation:rise .6s ease-out}
 @keyframes rise{from{opacity:0;transform:translateY(30px) scale(.96)}}
 
-/* pixel pets */
+/* pets */
 .crew{position:absolute;z-index:1;left:0;right:0;bottom:calc(2.4cqw - 16cqw / 16);display:flex;justify-content:center;gap:7cqw}
 .pet{position:relative;width:16cqw}
 .pet svg{width:100%;height:auto;display:block}
@@ -129,14 +129,14 @@ button:disabled{opacity:.55;cursor:default}
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
-<audio id="song" src="jingle-bells.mp3" loop preload="auto"></audio>
+<audio id="song" src="stuff/jingle-bells.mp3" loop preload="auto"></audio>
 
 <main class="stage" id="stage">
   <div class="env" id="env" role="button" tabindex="0" aria-label="Open the envelope">
     <div class="env-body"><svg viewBox="0 0 100 64" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,0 50,36 0,64" fill="#efe8db" stroke="#bfae92" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polygon points="100,0 50,36 100,64" fill="#e9e1d2" stroke="#bfae92" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polygon points="0,64 50,30 100,64" fill="#f4efe5" stroke="#bfae92" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg></div>
     <div class="flap"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,0 100,0 50,100" fill="#ede5d6"/><polyline points="0,0 50,100 100,0" fill="none" stroke="#bfae92" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg></div>
-    <div class="label"><img src="label.png" alt=""><span>To: Kimi Andersson</span></div>
-    <div class="seal"><img src="seal.png" alt=""></div>
+    <div class="label"><img src="stuff/label.png" alt=""><span>To: Kimi Andersson</span></div>
+    <div class="seal"><img src="stuff/seal.png" alt=""></div>
   </div>
   <div class="book" id="book">
     <div class="pages">
@@ -167,7 +167,7 @@ button:disabled{opacity:.55;cursor:default}
         </div>
       </div>
       <div class="cover" id="cover" role="button" tabindex="0" aria-label="Open the card">
-        <div class="face front"><img src="card.png" alt="Christmas card photo: everyone in sweaters by the tree with the dog and both cats"></div>
+        <div class="face front"><img src="stuff/card.png" alt="Christmas card photo: everyone in sweaters by the tree with the dog and both cats"></div>
         <div class="face back"></div>
       </div>
     </div>
@@ -198,7 +198,7 @@ size();addEventListener('resize',size);if(!still)requestAnimationFrame(snow);
 const song=$('#song');
 song.volume=.6;
 
-/* envelope + christmas lock: on by default until Christmas; skipped with #peek / #peak on the link */
+/* envelope + christmas lock */
 const stage=$('#stage'),env=$('#env'),hint=$('#hint'),count=$('#count'),hype=$('#hype');
 const xmas=new Date(new Date().getFullYear(),11,24);
 const isLocked=()=>!['#peek','#peak'].includes(location.hash)&&new Date().getMonth()===11&&new Date()<xmas;
